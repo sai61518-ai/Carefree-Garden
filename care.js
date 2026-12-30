@@ -1,4 +1,4 @@
-// 照護紀錄：餵食、脫皮、拉屎、拒食。每隻每天一筆，存成 v-名字-日期 {k:"v",pet,d,x:"f,p"}，跟著原本的備份一起匯出
+// 餵食紀錄：餵食、脫皮、拉屎、拒食。每隻每天一筆，存成 v-名字-日期 {k:"v",pet,d,x:"f,p"}，跟著原本的備份一起匯出
 (()=>{
 // 符號照主人原本的記法：打圈、打星、打勾、打叉
 const T=[["f","○","餵食"],["s","★","脫皮"],["p","✓","拉屎"],["r","✕","拒食"]];
@@ -12,11 +12,11 @@ const css=el("style",`
 #care .cal{display:grid;grid-template-columns:repeat(7,minmax(0,1fr));gap:3px;text-align:center}#care .cal small{font-size:12px}
 #care .day{height:58px;padding:3px 0;display:flex;flex-direction:column;align-items:center;justify-content:flex-start;font-size:12px;line-height:1.2;border-radius:8px}#care .day span{font-size:14px;font-weight:700;color:var(--red);line-height:1.3;width:34px;letter-spacing:0;overflow-wrap:anywhere}#care .bar2 button:disabled{opacity:.35}
 #care .day[aria-pressed=true]{background:var(--card);color:var(--ink);border:2px solid var(--red)}#care .day:disabled{opacity:.35}
-#care .big{width:100%}`);document.head.append(css);
+#ptabs button{min-height:46px;border-radius:99px;font-weight:700}`);document.head.append(css);
 const str=t=>t.getFullYear()+"-"+p2(t.getMonth()+1)+"-"+p2(t.getDate()),real=()=>str(new Date());
 const shift=(d,n)=>{const[y,m,x]=d.split("-").map(Number);return str(new Date(y,m-1,x+n,12))};
 const gap=d=>Math.round((new Date(real())-new Date(d))/864e5);
-const S={on:false,d:real(),pet:null,back:false};
+const S={on:false,d:real()};
 const id=(n,d)=>"v-"+n+"-"+d,got=(n,d)=>(items[id(n,d)]?.x||"").split(",").filter(Boolean);
 const ago=d=>{const n=gap(d);return n<=0?"今天":n===1?"昨天":n+" 天前"};
 const last=(n,k)=>all("v").filter(v=>v.pet===n&&v.x.split(",").includes(k)).map(v=>v.d).sort().at(-1);
@@ -34,11 +34,11 @@ function list(){
  const bar=el("div","","bar2");bar.append(act("◀",()=>go(shift(S.d,-1)),"","前一天"),inp,next);
  const ps=pets().filter(p=>p.s==="在養"),b=el("div","","box");
  b.append(el("h3",label(S.d)+"的紀錄"),el("small","點符號就記下來，再點一次取消。點名字看月曆。"),...ps.map(p=>{
-  const r=el("div","","pr"),n=act("",()=>{S.pet=p.n;S.back=false;render();scrollTo(0,0)},"pn"),f=last(p.n,"f");
+  const r=el("div","","pr"),n=act("",()=>{cur=p;render();scrollTo(0,0)},"pn"),f=last(p.n,"f");
   n.append(el("b",p.n),el("small",f?"上次吃 "+ago(f):"還沒記過"));r.append(n,...btns(p.n));return r}));
- return[act("← 回寵物總覽",()=>{S.on=false;render();scrollTo(0,0)}),bar,b]}
+ return[bar,b]}
 function one(){
- const n=S.pet,[y,m]=S.d.split("-").map(Number),mon=k=>{const e=dim(y,m-1+k),d=str(new Date(y,m-1+k,Math.min(+S.d.slice(8),e),12));go(d>real()?real():d)};
+ const n=cur.n,[y,m]=S.d.split("-").map(Number),mon=k=>{const e=dim(y,m-1+k),d=str(new Date(y,m-1+k,Math.min(+S.d.slice(8),e),12));go(d>real()?real():d)};
  const four=el("div","","four");four.append(...btns(n));
  const day=el("div","","box");day.append(el("h3",label(S.d)),four);
  const next=act("▶",()=>mon(1),"","下個月");next.disabled=S.d.slice(0,7)>=real().slice(0,7);
@@ -48,11 +48,12 @@ function one(){
  for(let i=1;i<=dim(y,m-1);i++){const d=y+"-"+p2(m)+"-"+p2(i),h=got(n,d),b=act(i,()=>go(d),"day",[d,...T.filter(t=>h.includes(t[0])).map(t=>t[2])].join(" "));b.append(el("span",T.filter(t=>h.includes(t[0])).map(t=>t[1]).join("")));b.setAttribute("aria-pressed",d===S.d);b.disabled=d>real();cal.append(b)}
  const c=el("div","","box");c.append(bar,cal);
  const s=el("div","","box");s.append(el("h3","上一次"),...T.map(([k,e,t])=>{const d=last(n,k);return line(e+" "+t,d?label(d).replace(/（.*/,"")+"，"+ago(d):"還沒記過")}));
- return[act(S.back?"← 回"+n:"← 回照護紀錄",()=>{if(S.back)S.on=false;S.pet=null;S.back=false;render();scrollTo(0,0)}),el("h2",n),day,c,s]}
+ return[act("回總覽",()=>{cur=null;render();scrollTo(0,0)}),el("h2",n),day,c,s]}
 
-const start=(pet,back)=>{S.on=true;S.pet=pet;S.back=back;S.d=real();render();scrollTo(0,0)};
-const b1=act("照護紀錄",()=>start(null,false),"go big");b1.style.minHeight="48px";b1.style.width="100%";$("po").prepend(b1);
-const b2=act("照護紀錄",()=>start(cur.n,true),"go");b2.style.marginLeft="6px";$("back").after(b2);
-const base=render;render=function(){base();box.hidden=!S.on;if(S.on){$("po").hidden=$("pd").hidden=true;box.replaceChildren(...(S.pet?one():list()))}};
+// 忘憂林分兩頁：體重紀錄、餵食紀錄。選了哪隻寵物，兩頁共用（cur）
+const tabs=el("div","","row");tabs.id="ptabs";
+const tb=[["體重紀錄",false],["餵食紀錄",true]].map(([t,v])=>{const b=act(t,()=>{if(v&&!S.on)S.d=real();S.on=v;render();scrollTo(0,0)});tabs.append(b);return b});
+$("p").prepend(tabs);
+const base=render;render=function(){base();tb.forEach((b,i)=>b.setAttribute("aria-pressed",S.on===!!i));box.hidden=!S.on;if(S.on){$("po").hidden=$("pd").hidden=true;box.replaceChildren(...(cur?one():list()))}};
 render();
 })();
