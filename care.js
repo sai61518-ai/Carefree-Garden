@@ -1,15 +1,16 @@
-// 照護紀錄：餵食、拉屎、脫皮、拒食。每隻每天一筆，存成 v-名字-日期 {k:"v",pet,d,x:"f,p"}，跟著原本的備份一起匯出
+// 照護紀錄：餵食、脫皮、拉屎、拒食。每隻每天一筆，存成 v-名字-日期 {k:"v",pet,d,x:"f,p"}，跟著原本的備份一起匯出
 (()=>{
-const T=[["f","🦗","餵食"],["p","💩","拉屎"],["s","👕","脫皮"],["r","🚫","拒食"]];
+// 符號照主人原本的記法：打圈、打星、打勾、打叉
+const T=[["f","○","餵食"],["s","★","脫皮"],["p","✓","拉屎"],["r","✕","拒食"]];
 const css=el("style",`
 #care .bar2{display:flex;gap:6px;align-items:center;margin:8px 0}#care .bar2 input,#care .bar2 b{flex:1;text-align:center}#care .bar2 button{min-width:44px;min-height:44px}#care .bar2 input{min-height:44px}
 #care .pr{display:flex;gap:6px;align-items:center;border-bottom:1px solid var(--line);padding:7px 0}
 #care .pn{flex:1;text-align:left;border:0;background:none;padding:4px 0;line-height:1.35;min-height:44px}#care .pn b{text-decoration:underline;text-decoration-color:var(--line);text-underline-offset:4px}#care .pn small{display:block;font-size:12px}
 #care .tg{display:flex;flex-direction:column;align-items:center;justify-content:center;gap:2px;width:46px;height:50px;flex:none;padding:0;border-radius:12px;font-size:20px;line-height:1.1;touch-action:manipulation}
-#care .tg small{font-size:11px;line-height:1;color:inherit}#care .tg[aria-pressed=false] span{filter:grayscale(1);opacity:.45}#care .tg[aria-pressed=true]{background:#f3c95c;color:#17397c;border-color:#b0801f;font-weight:700}
+#care .tg small{font-size:11px;line-height:1;color:inherit}#care .tg span{font-weight:700}#care .tg[aria-pressed=false] span{opacity:.4}#care .tg[aria-pressed=true]{background:#f3c95c;color:#17397c;border-color:#b0801f;font-weight:700}
 #care .four{display:flex;gap:8px}#care .four .tg{flex:1;height:60px;font-size:24px}
 #care .cal{display:grid;grid-template-columns:repeat(7,minmax(0,1fr));gap:3px;text-align:center}#care .cal small{font-size:12px}
-#care .day{height:58px;padding:3px 0;display:flex;flex-direction:column;align-items:center;justify-content:flex-start;font-size:12px;line-height:1.2;border-radius:8px}#care .day span{font-size:12px;line-height:1.3;width:34px;letter-spacing:0;overflow-wrap:anywhere}#care .bar2 button:disabled{opacity:.35}
+#care .day{height:58px;padding:3px 0;display:flex;flex-direction:column;align-items:center;justify-content:flex-start;font-size:12px;line-height:1.2;border-radius:8px}#care .day span{font-size:14px;font-weight:700;color:var(--red);line-height:1.3;width:34px;letter-spacing:0;overflow-wrap:anywhere}#care .bar2 button:disabled{opacity:.35}
 #care .day[aria-pressed=true]{background:var(--card);color:var(--ink);border:2px solid var(--red)}#care .day:disabled{opacity:.35}
 #care .big{width:100%}`);document.head.append(css);
 const str=t=>t.getFullYear()+"-"+p2(t.getMonth()+1)+"-"+p2(t.getDate()),real=()=>str(new Date());
@@ -50,8 +51,8 @@ function one(){
  return[act(S.back?"← 回"+n:"← 回照護紀錄",()=>{if(S.back)S.on=false;S.pet=null;S.back=false;render();scrollTo(0,0)}),el("h2",n),day,c,s]}
 
 const start=(pet,back)=>{S.on=true;S.pet=pet;S.back=back;S.d=real();render();scrollTo(0,0)};
-const b1=act("🦗 照護紀錄",()=>start(null,false),"go big");b1.style.minHeight="48px";b1.style.width="100%";$("po").prepend(b1);
-const b2=act("🦗 照護紀錄",()=>start(cur.n,true),"go");b2.style.marginLeft="6px";$("back").after(b2);
+const b1=act("照護紀錄",()=>start(null,false),"go big");b1.style.minHeight="48px";b1.style.width="100%";$("po").prepend(b1);
+const b2=act("照護紀錄",()=>start(cur.n,true),"go");b2.style.marginLeft="6px";$("back").after(b2);
 const base=render;render=function(){base();box.hidden=!S.on;if(S.on){$("po").hidden=$("pd").hidden=true;box.replaceChildren(...(S.pet?one():list()))}};
 render();
 })();
