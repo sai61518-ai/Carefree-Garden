@@ -38,7 +38,7 @@ function step(){
   if($i("h").hidden){
    const form=document.querySelector("#f .pk .bx");
    if(!$i("f").hidden&&form&&!form.hidden){if(twice("再滑一次，放棄編輯"))form.querySelector(".ft button").click();return}
-   const pet=$i("pd");if(pet&&!$i("p").hidden&&!pet.hidden){$i("back").click();return scrollTo(0,0)}
+   if(!$i("p")?.hidden&&window.petBack?.())return;
    tab("h");return scrollTo(0,0)}
  }
  // 最外層：把墊的紀錄一次退完，下一次返回就真的離開
