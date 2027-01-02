@@ -40,7 +40,8 @@ const DATA=[
  ["2027/1/2","🧳 跨日行程","出國幾天、過夜都能記，提醒時間也能自己填"],
  ["2027/1/2","⚖️ 體重點了就能改","點一筆紀錄就能修改或刪除，畫面更清爽"],
  ["2027/1/2","🐍 餵食紀錄換新","多了排酸，只留蛇和蜥，蛇類補上全名"],
- ["2027/1/2","🧱 方塊對戰按鈕自己選","三種排法，挑最順手的"]]]
+ ["2027/1/2","🧱 方塊對戰按鈕自己選","三種排法，挑最順手的"],
+ ["2027/1/2","🔴 體重紅字","變輕標紅字，總覽差 10% 以上才提醒"]]]
 ];
 const css=el("style",`
 #story{position:fixed;left:0;right:0;top:0;bottom:var(--sh,80px);z-index:4;overflow:auto;overscroll-behavior:contain;background:linear-gradient(#a9d8fb,#d9f0ff 45%,#fbeedd);padding:calc(env(safe-area-inset-top,0px) + 12px) 16px 20px}
