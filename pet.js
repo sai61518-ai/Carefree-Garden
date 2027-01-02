@@ -4,13 +4,15 @@
 const btn=document.querySelector(".isle button"),txt=btn.lastChild,go=btn.onclick,inPet=()=>!$("p").hidden&&!!cur;
 window.petBack=()=>{if(!inPet())return false;cur=null;render();scrollTo(0,0);return true};
 btn.onclick=()=>{if(!petBack())go()};
-const name=()=>{const t=inPet()?"回總覽":"島嶼";if(txt.data!==t){txt.data=t;btn.setAttribute("aria-label",inPet()?"回總覽":"回到島嶼")}};
+const name=()=>{btn.parentNode.classList.toggle("up",inPet());const t=inPet()?"回總覽":"島嶼";if(txt.data!==t){txt.data=t;btn.setAttribute("aria-label",inPet()?"回總覽":"回到島嶼")}};
 new MutationObserver(name).observe($("p"),{attributes:true,attributeFilter:["hidden"]});
 const base=render;render=function(){base();name()};name();
 
 document.head.append(el("style",`.isle{grid-template-columns:minmax(88px,auto) minmax(0,1fr) 88px}
 #pi{overflow:hidden}#pi>span{display:flex;flex-wrap:wrap;margin-left:-.65em}#pi>span>span{padding:0 .6em;position:relative}#pi>span>span::before{content:"";position:absolute;left:0;top:.35em;bottom:.35em;border-left:1.5px solid currentColor;opacity:.6}
-#wl .it{min-height:46px;align-items:center;border-radius:0}
+#wl .it{display:grid;grid-template-columns:auto minmax(0,1fr) minmax(8.1em,auto);gap:6px;font-variant-numeric:tabular-nums;min-height:46px;align-items:center;border-radius:0}
+#wl .pct{text-align:right}
+.isle.up{grid-template-columns:auto minmax(0,1fr) 0}
 #we{width:min(420px,calc(100vw - 32px));border:0;border-top:5px solid var(--gold);border-radius:14px;padding:18px;background:var(--card);color:var(--ink)}#we::backdrop{background:#0b1f3f99}
 #we h2{margin:0 0 10px;font-size:20px;color:var(--red)}#we label{display:block;margin:0 0 10px}#we input{display:block;width:100%;min-height:48px}
 #we p{margin:0 0 10px;color:var(--red)}#we p:empty{display:none}#we .row button{min-height:48px;border-radius:10px}
