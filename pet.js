@@ -10,8 +10,10 @@ const base=render;render=function(){base();name()};name();
 
 document.head.append(el("style",`.isle{grid-template-columns:minmax(88px,auto) minmax(0,1fr) 88px}
 #pi{overflow:hidden}#pi>span{display:flex;flex-wrap:wrap;margin-left:-.65em}#pi>span>span{padding:0 .6em;position:relative}#pi>span>span::before{content:"";position:absolute;left:0;top:.35em;bottom:.35em;border-left:1.5px solid currentColor;opacity:.6}
-#wl .it{display:grid;grid-template-columns:auto minmax(0,1fr) minmax(8.1em,auto);gap:6px;font-variant-numeric:tabular-nums;min-height:46px;align-items:center;border-radius:0}
-#wl .pct{text-align:right}
+#wl .it{display:grid;grid-template-columns:auto minmax(0,1fr) 5.1em 3.9em;gap:6px;font-variant-numeric:tabular-nums;min-height:46px;align-items:center;border-radius:0}
+#wl .it span+span{text-align:right;white-space:nowrap}
+@media(max-width:374px){#wl .it{font-size:15px}}
+@supports(grid-template-columns:subgrid){#wl{display:grid;grid-template-columns:auto minmax(0,1fr) auto auto;column-gap:10px}#wl .it{grid-column:1/-1;grid-template-columns:subgrid}}
 .isle.up{grid-template-columns:auto minmax(0,1fr) 0}
 #we{width:min(420px,calc(100vw - 32px));border:0;border-top:5px solid var(--gold);border-radius:14px;padding:18px;background:var(--card);color:var(--ink)}#we::backdrop{background:#0b1f3f99}
 #we h2{margin:0 0 10px;font-size:20px;color:var(--red)}#we label{display:block;margin:0 0 10px}#we input{display:block;width:100%;min-height:48px}
